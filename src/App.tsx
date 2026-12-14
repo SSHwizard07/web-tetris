@@ -58,9 +58,9 @@ function GameScreen({ initialProfile, onLogout }: { initialProfile: UserProfile;
     setSnapshot(next);
     if (next.status === "gameOver" && !recordedRef.current) {
       recordedRef.current = true;
-      setProfile((current) => saveGame(current, { score: next.score, lines: next.lines, level: next.level }));
+      setProfile(saveGame(profile, { score: next.score, lines: next.lines, level: next.level }));
     }
-  }, []);
+  }, [profile]);
 
   const startGame = useCallback(() => {
     recordedRef.current = false;

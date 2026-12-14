@@ -19,7 +19,11 @@ type StoredData = {
 };
 
 const STORAGE_KEY = "web-tetris:data:v1";
-const emptyData = (): StoredData => ({ version: 1, activeUser: null, profiles: {} });
+const emptyData = (): StoredData => ({
+  version: 1,
+  activeUser: null,
+  profiles: Object.create(null),
+});
 
 const normalizeUsername = (username: string) => username.trim().slice(0, 24);
 const profileKey = (username: string) => username.toLocaleLowerCase("ru-RU");
@@ -28,9 +32,19 @@ export const loadData = (): StoredData => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return emptyData();
-    const parsed = JSON.parse(raw) as StoredData;
-    if (parsed.version !== 1 || typeof parsed.profiles !== "object") return emptyData();
-    return parsed;
+    const parsed = JSON.parse(raw) as Partial<StoredData> | null;
+    if (
+      parsed?.version !== 1 ||
+      typeof parsed.profiles !== "object" ||
+      !parsed.profiles ||
+      Array.isArray(parsed.profiles)
+    ) return emptyData();
+
+    return {
+      version: 1,
+      activeUser: typeof parsed.activeUser === "string" ? parsed.activeUser : null,
+      profiles: Object.assign(Object.create(null), parsed.profiles),
+    };
   } catch {
     return emptyData();
   }
