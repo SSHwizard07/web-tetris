@@ -3,6 +3,12 @@ dist
 .DS_Store
 *.local
 coverage
+playwright-report
+test-results
+/web-tetris-narration.mp3
+.env
+.env.*
+!.env.example
 .pnpm-store
 npm-debug.log*
 *.tsbuildinfo
